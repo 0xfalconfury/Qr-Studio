@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>QR Studio — 3D QR Code Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">⌗</span><span>qr<span class="brand-accent">studio</span></span></a>
+    <span class="top-note"><span class="live-dot"></span> Free QR generator</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span></span> CREATE · CUSTOMIZE · DOWNLOAD</div>
+      <h1>Your link.<br><span>In a new dimension.</span></h1>
+      <p class="intro-copy">Turn any text or link into a custom QR code. Pick your colors, give it a 3D look, and download it in seconds.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel editor-panel">
+        <div class="panel-heading">
+          <div><span class="step">01</span><h2>Build your QR</h2></div>
+          <span class="tiny-label">CONTENT</span>
+        </div>
+
+        <div class="template-tabs" role="tablist" aria-label="QR content type">
+          <button type="button" class="tab-btn is-active" data-tab="text">URL / Text</button>
+          <button type="button" class="tab-btn" data-tab="wifi">Wi-Fi</button>
+          <button type="button" class="tab-btn" data-tab="vcard">vCard</button>
+          <button type="button" class="tab-btn" data-tab="contact">Contact</button>
+        </div>
+
+        <div class="template-pane" data-pane="text">
+          <label class="field-label" for="qrText">Your text or URL</label>
+          <textarea id="qrText" rows="3" maxlength="1500" placeholder="https://example.com or type a message...">https://example.com</textarea>
+          <div class="input-hint"><span>Paste a link or write any text</span><span id="charCount">19 / 1500</span></div>
+        </div>
+
+        <div class="template-pane is-hidden" data-pane="wifi">
+          <label class="field-label" for="wifiSsid">Network name (SSID)</label>
+          <input type="text" id="wifiSsid" placeholder="MyHomeWiFi">
+          <div class="field-row">
+            <div>
+              <label class="field-label" for="wifiPass">Password</label>
+              <input type="text" id="wifiPass" placeholder="••••••••">
+            </div>
+            <div>
+              <label class="field-label" for="wifiType">Security</label>
+              <select id="wifiType">
+                <option value="WPA">WPA / WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">Open (None)</option>
+              </select>
+            </div>
+          </div>
+          <label class="inline-check"><input type="checkbox" id="wifiHidden"> Hidden network</label>
+        </div>
+
+        <div class="template-pane is-hidden" data-pane="vcard">
+          <div class="field-row">
+            <div><label class="field-label" for="vcName">Full name</label><input type="text" id="vcName" placeholder="Alex Rivera"></div>
+            <div><label class="field-label" for="vcOrg">Company</label><input type="text" id="vcOrg" placeholder="QR Studio"></div>
+          </div>
+          <div class="field-row">
+            <div><label class="field-label" for="vcPhone">Phone</label><input type="tel" id="vcPhone" placeholder="+1 555 0199"></div>
+            <div><label class="field-label" for="vcEmail">Email</label><input type="email" id="vcEmail" placeholder="alex@example.com"></div>
+          </div>
+        </div>
+
+        <div class="template-pane is-hidden" data-pane="contact">
+          <div class="field-row">
+            <div>
+              <label class="field-label" for="contactType">Type</label>
+              <select id="contactType">
+                <option value="email">Email (mailto:)</option>
+                <option value="tel">Phone (tel:)</option>
+                <option value="whatsapp">WhatsApp</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="contactValue">Address or number</label>
+              <input type="text" id="contactValue" placeholder="hello@example.com">
+            </div>
+          </div>
+          <label class="field-label" for="contactMsg">Optional message / subject</label>
+          <input type="text" id="contactMsg" placeholder="Hello from QR Studio!">
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="panel-heading compact">
+          <div><span class="step">02</span><h2>Make it yours</h2></div>
+          <span class="tiny-label">STYLE</span>
+        </div>
+
+        <div class="color-grid">
+          <div class="color-control">
+            <label class="field-label" for="qrColor">QR color</label>
+            <div class="color-picker-wrap"><input type="color" id="qrColor" value="#7258ff"><span id="qrColorText">#7258FF</span></div>
+          </div>
+          <div class="color-control">
+            <label class="field-label" for="bgColor">Background</label>
+            <div class="color-picker-wrap"><input type="color" id="bgColor" value="#ffffff"><span id="bgColorText">#FFFFFF</span></div>
+          </div>
+        </div>
+        <div class="contrast-warning is-hidden" id="contrastWarning">⚠ Low contrast between QR and background — may be hard to scan.</div>
+
+        <div class="toggle-row compact-row">
+          <div><strong>2-color gradient</strong><small>Blend QR modules between two colors</small></div>
+          <label class="switch"><input type="checkbox" id="gradientToggle"><span class="switch-track"></span></label>
+        </div>
+        <div class="color-control is-hidden" id="gradientColorWrap">
+          <label class="field-label" for="qrColor2">Second gradient color</label>
+          <div class="color-picker-wrap"><input type="color" id="qrColor2" value="#32d2c9"><span id="qrColor2Text">#32D2C9</span></div>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="dotStyle">QR pattern</label>
+            <select id="dotStyle">
+              <option value="rounded">Rounded</option>
+              <option value="dots">Dots</option>
+              <option value="classy">Classy</option>
+              <option value="square">Square</option>
+              <option value="extra-rounded">Extra rounded</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="centerIcon">Center badge</label>
+            <select id="centerIcon">
+              <option value="none">None</option>
+              <option value="link">🔗 Link</option>
+              <option value="wifi">📶 Wi-Fi</option>
+              <option value="star">★ Star</option>
+              <option value="heart">♥ Heart</option>
+              <option value="code">&lt;/&gt; Code</option>
+              <option value="custom">Upload logo…</option>
+            </select>
+          </div>
+        </div>
+        <div class="upload-row is-hidden" id="logoUploadWrap">
+          <input type="file" id="logoInput" accept="image/*">
+          <button type="button" class="mini-btn" id="clearLogoBtn">Clear</button>
+        </div>
+
+        <div class="toggle-row">
+          <div><strong>Real 3D (Three.js)</strong><small>Interactive 3D extruded QR with orbit &amp; STL/GLB export</small></div>
+          <label class="switch"><input type="checkbox" id="threeD" checked><span class="switch-track"></span></label>
+        </div>
+        <div class="depth-control" id="depthControl">
+          <div class="input-hint"><label class="field-label" for="qrDepth">3D extrusion depth</label><span id="depthValue">1.4x</span></div>
+          <input type="range" id="qrDepth" min="0.4" max="3" step="0.2" value="1.4">
+          <div class="field-row three-options">
+            <div>
+              <label class="field-label" for="threeMaterial">3D finish</label>
+              <select id="threeMaterial">
+                <option value="matte">Matte</option>
+                <option value="metallic">Metallic</option>
+                <option value="neon">Glossy Neon</option>
+              </select>
+            </div>
+            <div class="three-checks">
+              <label class="inline-check"><input type="checkbox" id="keychainToggle"> Keychain hole</label>
+              <label class="inline-check"><input type="checkbox" id="autoRotateToggle"> Auto-rotate</label>
+            </div>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <div><strong>Show QR frame</strong><small>Add a clean baseplate &amp; caption around your code</small></div>
+          <label class="switch"><input type="checkbox" id="frameToggle" checked><span class="switch-track"></span></label>
+        </div>
+        <div id="captionWrap">
+          <label class="field-label" for="captionInput">Frame caption</label>
+          <input type="text" id="captionInput" maxlength="28" value="SCAN TO OPEN" placeholder="SCAN TO OPEN">
+        </div>
+        <div class="toggle-row">
+          <div><strong>Artistic QR (Random Art)</strong><small>Blend QR modules with random art or custom photo</small></div>
+          <label class="switch"><input type="checkbox" id="artisticToggle"><span class="switch-track"></span></label>
+        </div>
+        <div class="artistic-actions is-hidden" id="artisticActions">
+          <button type="button" class="random-art-btn" id="randomArtBtn">🎲 Generate random art</button>
+          <div class="upload-row">
+            <label class="file-pill" for="artImageInput">🖼 Upload background image</label>
+            <input type="file" id="artImageInput" accept="image/*" hidden>
+            <button type="button" class="mini-btn is-hidden" id="clearArtImageBtn">Use random</button>
+          </div>
+          <div class="slider-pair">
+            <div>
+              <div class="input-hint"><label class="field-label" for="artOpacity">Art opacity</label><span id="artOpacityVal">85%</span></div>
+              <input type="range" id="artOpacity" min="0.3" max="1" step="0.05" value="0.85">
+            </div>
+            <div>
+              <div class="input-hint"><label class="field-label" for="artContrast">Dot contrast</label><span id="artContrastVal">85%</span></div>
+              <input type="range" id="artContrast" min="0.4" max="1" step="0.05" value="0.85">
+            </div>
+          </div>
+        </div>
+        <button class="generate-btn" id="generateBtn"><span>Generate QR code</span><span class="btn-arrow">↗</span></button>
+        <p class="privacy-note"><span>✦</span> Your QR is generated in your browser. No account needed.</p>
+      </div>
+
+      <div class="panel preview-panel">
+        <div class="preview-top">
+          <div><span class="step">03</span><h2>Live preview</h2></div>
+          <span class="preview-status"><span class="live-dot"></span> LIVE</span>
+        </div>
+        <div class="preview-stage" id="previewStage">
+          <div class="qr-card" id="qrCard">
+            <div id="qrMount" aria-label="Generated QR code"></div>
+            <div class="card-caption" id="cardCaption">SCAN TO OPEN</div>
+          </div>
+          <div class="three-mount" id="threeMount" aria-label="Interactive 3D QR code"></div>
+          <div class="stage-orbit orbit-a"></div><div class="stage-orbit orbit-b"></div>
+          <span class="float-spark spark-a">✦</span><span class="float-spark spark-b">✧</span>
+        </div>
+        <div class="preview-footer">
+          <div><strong id="previewTitle">Your QR is ready</strong><small id="previewSubtitle">Point your camera to scan it</small></div>
+          <span class="ready-icon">✓</span>
+        </div>
+        <div class="download-actions">
+          <button class="download-btn primary" id="downloadPng">↓ PNG</button>
+          <button class="download-btn secondary" id="copyPngBtn">⎘ Copy</button>
+          <button class="download-btn secondary" id="downloadSvg">↓ SVG</button>
+          <button class="download-btn secondary" id="downloadStl">↓ STL</button>
+          <button class="download-btn secondary" id="downloadGlb">↓ GLB</button>
+        </div>
+        <p class="format-note">High-quality export · PNG, Clipboard, SVG, STL and 3D GLB</p>
+        <div class="history-section is-hidden" id="historySection">
+          <div class="history-head"><span>Recent QRs</span><button type="button" class="mini-btn" id="clearHistoryBtn">Clear</button></div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </div>
+    </section>
+    <footer><span>QR STUDIO</span><span>Make something scannable.</span><span>© 2026</span></footer>
+  </main>
+
+  <button class="floating-help" id="helpBtn" aria-label="Show quick tip" title="Quick tip">?</button>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://unpkg.com/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
+  <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script src="https://unpkg.com/three@0.145.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.145.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://unpkg.com/three@0.145.0/examples/js/exporters/STLExporter.js"></script>
+  <script src="https://unpkg.com/three@0.145.0/examples/js/exporters/GLTFExporter.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
